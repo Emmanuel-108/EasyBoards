@@ -83,7 +83,7 @@ Built with Ruby on Rails 7.1, PostgreSQL, Hotwire (Turbo + Stimulus), Bootstrap 
 - PostgreSQL (running locally or reachable through a connection URL)
 - A modern browser
 
-Node.js is **not** required. JavaScript is served through the importmap, with no build step.
+Node.js is **not** required to run the app. JavaScript is served through the importmap, with no build step. Node 18 or newer is only needed for the end-to-end tests (see **Tests**).
 
 ---
 
@@ -125,11 +125,42 @@ For production, the database password is read from `EASYBOARDS_DATABASE_PASSWORD
 
 Run the suite with `rails test` (Minitest 5, pinned in the Gemfile), or a single file with `rails test test/models/image_test.rb`. No network access or fixtures are needed.
 
-What the suite covers today (25 tests):
+What the suite covers today (96 tests):
 
 - **Images** (`test/models/image_test.rb`, 13 tests): the link checks run on save. Only http(s) links are accepted, non-image extensions are rejected, and the server must answer with an image. Links that can't be checked are rejected, private and local addresses are refused, and a user can't repeat a URL or name (another user can). The `?w=1200` resize is applied only when the site really serves a clearly smaller picture, and is skipped when the request fails or would only enlarge. All downloads are stubbed, so these tests never touch the network.
 - **Boards** (`test/models/board_test.rb`, 3 tests): board names are unique per user, ignoring case, but can be reused by other users, and an existing board can be edited without tripping the rule.
+- **Data isolation** (`test/integration/data_integrity_test.rb`, 6 tests): with two users, each only sees their own boards, images, archive and statistics. Another user's boards and images can't be viewed, edited, archived, deleted, reordered, or attached as a cover (every attempt is a 404 and leaves the data unchanged), and a visitor is sent to the login page.
+- **Model validations and data rules** (same file, 38 tests): each model's declared rules, tested one by one. Users: presence, `.com` email format, email uniqueness ignoring case, password length (6 to 128), gender, background color and slide interval inclusion, minimum age of 13, and the defaults. Contacts: presence, email format, 40-character minimum, and details copied from the account. Agreements: accepted stays accepted, one per user. Boards and images: presence, uniqueness per user ignoring case (checked only when the value changes), image link scheme and extension, and ownership. Statistics and board images: required parents and consecutive positions. Plus what deleting a board or an image removes and keeps.
+- **Board deletion** (same file, 1 test): deleting a board that has statistics removes both and returns to the boards list.
+- **Database scenarios** (`test/models/database_scenarios_test.rb`, 26 tests): the database itself, with validations bypassed. Foreign keys and unique indexes exist and refuse orphan, duplicate and NULL rows; defaults and timestamps apply; failed transactions roll back and savepoints keep earlier work; destroying a board removes its join rows and statistic but keeps its images; images come back ordered by position; unicode, emoji, quotes and SQL-looking text round-trip unchanged; unknown ids raise not-found; the seeds run on an empty database and can run twice.
 - **Error pages** (`test/integration/error_pages_test.rb`, 9 tests): an unknown path is a themed 404 (not a redirect to login), and the same 404 comes back as JSON, or as an empty body for other formats. Every supported status code (400 to 503) renders with the right status, a board that isn't yours is a 404, and a missing required parameter is a 400. A failed `save!` maps to 422, an unexpected exception renders the themed 500, and unsupported codes aren't routable.
+
+#### End-to-end tests (Playwright)
+
+Browser tests live in `e2e/` and drive the real app in Chromium and WebKit (iPhone and iPad emulation).
+
+```bash
+cd e2e
+npm install
+npx playwright install chromium webkit   # first time only
+npm test                                 # headless
+npm run test:headed                      # watch the browser
+npm run test:ui                          # Playwright's interactive runner
+npm run report                           # open the last HTML report
+```
+
+`npm test` starts the app itself in the `test` environment on port 3001, using its own `easyboards_e2e` database (created, loaded, and seeded with `e2e/support/seed.rb` on every run), so it never touches your development data. Set `E2E_PORT` or `E2E_DATABASE_URL` to change the port or database.
+
+What it covers (96 test runs):
+
+- **Tutorial** (`tutorial.spec.js`): the public slider shows six slides with images and descriptions, and the arrows, the keyboard arrow keys, and the dots all move between slides.
+- **Authentication** (`auth.spec.js`): protected pages redirect to login, a member logs in and out, a wrong password is rejected, and a user who hasn't accepted the agreements is held at the agreements page.
+- **Boards** (`boards.spec.js`): the boards and archive lists, creating a board with an existing cover image, the required-cover check, and opening a board's images as a slideshow.
+- **Data isolation** (`data-integrity.spec.js`, 6 tests): with two members, each only sees their own boards, images, archive and statistics. Another member's boards and images can't be viewed, edited, archived, deleted, reordered or used as a cover (every attempt is a 404), the other member's data is then checked from their own session and is unchanged, and a visitor is sent to the login page.
+- **Model validations through the forms** (`data-integrity.spec.js`, 22 tests): the sign up form (required fields, minimum age of 13, `.com` email, unique email, password length and confirmation), the board form (required name, description and cover, unique name ignoring case, editing without renaming), the add image form (web link, image link, unique link and name, a valid image is listed), the contact form (readonly details, required message, 40-character minimum, successful send) and the profile form (required first name, `.com` email, unique email).
+- **Database scenarios** (`database.spec.js`, 16 tests): data persists for a brand new session; deleting a board keeps its images and other boards; deleting an image removes it from every board; a shared image can be removed from one board only; duplicates are refused; reorders are stored, set the cover and ignore unknown ids; archive and restore persist; special characters, SQL-looking text and markup are stored and shown as plain text; long descriptions are kept whole; unknown ids are 404s and hostile sort parameters fall back; the statistics counts follow the stored images.
+- **Error pages** (`errors.spec.js`): unknown pages render the themed 404 (HTML for browsers, JSON for API requests) with a way back for logged-in members. A change the server rejects renders the themed 422, both from clicking Archive on a board that is no longer valid and as JSON, and leaves the board unchanged. An unexpected failure renders the themed 500 with "Try again" and "Back to my boards", doesn't take the rest of the app down, and doesn't affect other members.
+- **Responsive layout** (`responsive.spec.js`, run on desktop, iPhone 13 and iPad Mini): no horizontal scrolling on six pages, the expected number of board columns, the navbar menu on phones, and a two-line footer.
 
 ### Email in development
 

@@ -4,7 +4,8 @@
     <title><%= @status %> · <%= @title %> · EasyBoards</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="robots" content="noindex">
-    <%= stylesheet_link_tag "application" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
   </head>
 
   <body class="<%= signed_in? ? app_background_class : "app-background-white" %>">

@@ -1,6 +1,6 @@
 class Board < ApplicationRecord
   belongs_to :user
-  has_one :statistic
+  has_one :statistic, dependent: :destroy
   has_many :vlookup_board_images, dependent: :destroy
   has_many :images, -> { order("vlookup_board_images.position ASC") }, through: :vlookup_board_images
 
