@@ -1,0 +1,51 @@
+<%
+  slides = [
+    { image: "tutorial/1-review-boards.png",   title: "Review your boards",              text: "See all your boards at a glance as cover cards. Click a card to open it." },
+    { image: "tutorial/2-add-images.png",      title: "Add, Drag & Drop images",         text: "Add an image by URL, then drag it from the side list onto a board card to put it there." },
+    { image: "tutorial/3-organize-board.png",  title: "Organize a board",                text: "Drag the images inside a board to reorder them, or remove the ones you no longer want." },
+    { image: "tutorial/4-run-board.png",       title: "Run a board",                     text: "Open any image to start the slideshow. Browse manually, go full screen or turn on auto-play." },
+    { image: "tutorial/5-archived-boards.png", title: "Review your archived boards",     text: "Archived boards are kept out of the way. Browse them anytime and bring one back with a click." },
+    { image: "tutorial/6-board-stats.png",     title: "Analyze your boards' stats",      text: "Track how much time you spend and how many images each board holds." }
+  ]
+%>
+<div class="container">
+  <div class="boards-title-bar my-4">
+    <h2>Tutorial</h2>
+  </div>
+
+  <div id="tutorial-carousel" class="carousel slide tutorial-carousel" data-bs-ride="false"
+       data-controller="carousel-keys" data-action="keydown@window->carousel-keys#keydown"
+       aria-label="EasyBoards tutorial">
+    <div class="carousel-indicators">
+      <% slides.each_with_index do |slide, i| %>
+        <button type="button"
+                data-bs-target="#tutorial-carousel"
+                data-bs-slide-to="<%= i %>"
+                class="<%= "active" if i.zero? %>"
+                <%= 'aria-current="true"'.html_safe if i.zero? %>
+                aria-label="Slide <%= i + 1 %>: <%= slide[:title] %>"></button>
+      <% end %>
+    </div>
+
+    <div class="carousel-inner">
+      <% slides.each_with_index do |slide, i| %>
+        <div class="carousel-item <%= "active" if i.zero? %>">
+          <%= image_tag slide[:image], alt: slide[:title], class: "tutorial-slide-img" %>
+          <div class="tutorial-slide-caption">
+            <h3><%= slide[:title] %></h3>
+            <p><%= slide[:text] %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-carousel-keys-target="prev" data-bs-target="#tutorial-carousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-carousel-keys-target="next" data-bs-target="#tutorial-carousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>

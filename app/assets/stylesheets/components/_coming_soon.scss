@@ -1,0 +1,33 @@
+.nav-item.coming-soon {
+  position: relative;
+}
+
+.nav-link.disabled-link {
+  filter: blur(0.4px);
+  opacity: 0.5;
+}
+
+.coming-soon-popup {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 1000;
+  margin-top: 0.25rem;
+  padding: 0.35rem 0.75rem;
+  transform: translate(-50%, -4px);
+  white-space: nowrap;
+  color: var(--surface-text, white);
+  background: var(--chrome-bg, $gray);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px var(--dropdown-shadow, rgba(0, 0, 0, 0.3));
+  border-radius: 0.375rem;
+  font-size: 0.8rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  &.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}

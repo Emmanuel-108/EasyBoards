@@ -1,0 +1,9 @@
+New contact message from EasyBoards
+
+Name: <%= @contact.full_name %>
+Email: <%= @contact.email %>
+Phone: <%= @contact.phone_number.presence || "not provided" %>
+Sent at: <%= @contact.created_at.strftime("%B %-d, %Y %H:%M") %>
+
+Message:
+<%= @contact.message %>

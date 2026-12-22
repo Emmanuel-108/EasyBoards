@@ -1,0 +1,25 @@
+<div class="container">
+  <div class="boards-title-bar d-flex flex-wrap gap-2 justify-content-between align-items-center my-4">
+    <h2><%= current_user.first_name %>'s Archive</h2>
+    <%= link_to "Back to Boards", boards_path, class: "btn btn-bd-secondary" %>
+  </div>
+
+  <% if @boards.any? %>
+    <div class="boards-cards">
+      <% @boards.each do |board| %>
+        <div class="card-board card-board--archived"
+             style="background-image: url('<%= board.cover_image&.url %>')">
+          <h3><%= board.name %></h3>
+          <%= link_to unarchive_board_path(board),
+              data: { turbo_method: :patch, turbo_confirm: "Restore \"#{board.name}\" to your boards?" },
+              class: "board-unarchive",
+              title: "Restore" do %>
+            <i class="fa-solid fa-rotate-left"></i>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-muted mt-3">No archived boards yet.</p>
+  <% end %>
+</div>

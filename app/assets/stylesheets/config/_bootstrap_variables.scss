@@ -1,22 +1,42 @@
-// This is where you override default Bootstrap variables
-// 1. Find all Bootstrap variables that you can override at the end of each component's documentation under the `Sass variables` anchor
-// e.g. here are the ones you can override for the navbar https://getbootstrap.com/docs/5.3/components/navbar/#sass-variables
-// 2. These variables are defined with default value (see https://robots.thoughtbot.com/sass-default)
-// 3. You can override them below!
-
 // General style
 $font-family-sans-serif: $body-font;
 $headings-font-family:   $headers-font;
+$headings-font-weight:   700;
 $body-bg:                $light-gray;
 $font-size-base:         1rem;
 
 // Colors
 $body-color: $gray;
-$primary:    $blue;
+$primary:    $accent;
 $success:    $green;
 $info:       $yellow;
 $danger:     $red;
 $warning:    $orange;
+
+$form-feedback-valid-color: $accent;
+$accent-icon-hex: "%23" + str-slice("#{$accent}", 2);
+$red-icon-hex: "%23" + str-slice("#{$red}", 2);
+
+$form-validation-states: (
+  "valid": (
+    "color": var(--bs-form-valid-color),
+    "icon": url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='#{$accent-icon-hex}' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1'/></svg>"),
+    "tooltip-color": #fff,
+    "tooltip-bg-color": var(--bs-primary),
+    "focus-box-shadow": 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25),
+    "border-color": var(--bs-form-valid-border-color),
+  ),
+  "invalid": (
+    "color": var(--bs-form-invalid-color),
+    "icon": url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='#{$red-icon-hex}'><circle cx='6' cy='6' r='4.5'/><path stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/><circle cx='6' cy='8.2' r='.6' fill='#{$red-icon-hex}' stroke='none'/></svg>"),
+    "tooltip-color": #fff,
+    "tooltip-bg-color": var(--bs-danger),
+    "focus-box-shadow": 0 0 0 .25rem rgba(var(--bs-danger-rgb), .25),
+    "border-color": var(--bs-form-invalid-border-color),
+  )
+);
+
+$link-shade-percentage: 35%;
 
 // Buttons & inputs' radius
 $border-radius-sm:            .0625rem;
@@ -24,5 +44,3 @@ $border-radius:               .125rem;
 $border-radius-lg:            .25rem;
 $border-radius-xl:            .5rem;
 $border-radius-xxl:           1rem;
-
-// Override other variables below!

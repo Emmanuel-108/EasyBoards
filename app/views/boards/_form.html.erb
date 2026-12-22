@@ -1,0 +1,48 @@
+<%= simple_form_for board, data: { controller: "board-form" } do |b| %>
+  <%= b.input :name %>
+  <%= b.input :description %>
+
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Cover Image</label>
+
+    <% if board.errors[:base].any? %>
+      <div class="alert alert-danger py-2" role="alert">
+        <% board.errors[:base].each do |message| %>
+          <div><%= message %></div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if user_images.any? %>
+      <%= select_tag :cover_image_id,
+            options_from_collection_for_select(user_images, :id, :name, params[:cover_image_id]),
+            include_blank: "— select an existing image —",
+            class: "form-select mb-2",
+            data: {
+              "board-form-target": "imageSelect",
+              action: "change->board-form#selectImage"
+            } %>
+    <% end %>
+
+    <div data-board-form-target="newImageFields">
+      <%= url_field_tag :cover_image_url, params[:cover_image_url],
+            class: "form-control mb-2",
+            placeholder: "Or paste a new image URL…",
+            data: {
+              "board-form-target": "urlInput",
+              action: "input->board-form#typeUrl"
+            } %>
+      <%= text_field_tag :cover_image_name, params[:cover_image_name],
+            class: "form-control",
+            placeholder: "Image name (required with new URL)" %>
+    </div>
+  </div>
+
+  <%#= b.input :archived %>
+  <% if board.new_record? %>
+    <%= link_to "Back to Boards", boards_path, class: "btn btn-bd-secondary" %>
+  <% else %>
+    <%= link_to "Back to Board", board_path(board), class: "btn btn-bd-secondary" %>
+  <% end %>
+  <%= b.submit class: "btn btn-bd-primary" %>
+<% end %>

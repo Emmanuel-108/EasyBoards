@@ -1,12 +1,55 @@
 .navbar-lewagon {
   justify-content: space-between;
-  background: white;
+  background: var(--chrome-bg, white);
+  border-bottom: 1px solid var(--chrome-border, transparent);
+  box-shadow: 0 1px 6px var(--chrome-shadow, rgba(0, 0, 0, 0.12));
+  backdrop-filter: blur(6px);
+  position: relative;
+  z-index: 1030;
 }
 
 .navbar-lewagon .navbar-collapse {
   flex-grow: 0;
 }
 
+.navbar-lewagon a.avatar {
+  display: inline-flex;
+  margin: -2px 1.25rem -6px;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px var(--avatar-shadow, rgba(0, 0, 0, 0.4));
+}
+
 .navbar-lewagon .navbar-brand img {
   width: 40px;
+}
+
+.navbar-lewagon .navbar-brand {
+  margin-left: 1.25rem;
+}
+
+.navbar-lewagon .nav-link {
+  color: var(--surface-text, rgba(0, 0, 0, 0.55));
+}
+
+.navbar-lewagon .nav-link:hover,
+.navbar-lewagon .nav-link:focus {
+  color: var(--surface-text, rgba(0, 0, 0, 0.7));
+  opacity: 0.8;
+}
+
+.dropdown-menu {
+  background-color: var(--dropdown-bg, white);
+  backdrop-filter: blur(6px);
+  color: var(--surface-text, #212529);
+  box-shadow: 0 8px 24px var(--dropdown-shadow, rgba(0, 0, 0, 0.3));
+}
+
+.dropdown-item {
+  color: var(--surface-text, #212529);
+
+  &:hover,
+  &:focus {
+    color: var(--surface-text, #212529);
+    background-color: rgba(127, 127, 127, 0.15);
+  }
 }

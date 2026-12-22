@@ -1,0 +1,39 @@
+<div class="container my-4">
+  <h1 class="text-center">Settings</h1>
+
+  <div class="board-form">
+    <%= simple_form_for(@user, url: settings_path, method: :patch, data: { controller: "settings" }) do |f| %>
+      <%= f.error_notification %>
+
+      <div class="settings-list">
+        <div class="settings-row">
+          <span class="settings-name">Background Color</span>
+          <div class="settings-options settings-toggle">
+            <% { "white" => "Light", "lightgray" => "Dark" }.each do |value, label| %>
+              <label class="settings-toggle-option">
+                <%= f.radio_button :background_color, value, data: { action: "change->settings#previewBackground" } %>
+                <span><%= label %></span>
+              </label>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-name">Images Display Rate</span>
+          <div class="settings-options">
+            <% [3, 5, 10].each do |seconds| %>
+              <label class="settings-square">
+                <%= f.radio_button :slide_interval, seconds %>
+                <span><%= seconds %>s</span>
+              </label>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions text-center">
+        <%= f.button :submit, "Apply", class: "btn btn-bd-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

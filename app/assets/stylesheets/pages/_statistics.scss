@@ -1,0 +1,42 @@
+.stats-table-container {
+  max-height: 685px;
+  overflow-y: auto;
+  border-radius: 4px;
+  background: var(--surface, white);
+  box-shadow: 0 0 15px var(--surface-shadow, rgba(0, 0, 0, 0.2));
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .table {
+    --bs-table-bg: var(--surface, white);
+    --bs-table-color: var(--surface-text, #212529);
+  }
+
+  tbody td a {
+    transition: color 0.15s ease, opacity 0.15s ease;
+  }
+}
+
+.app-background-lightgray .stats-table-container tbody td a {
+  &,
+  &:hover,
+  &:focus {
+    color: var(--surface-text);
+  }
+}
+
+.app-background-white .stats-table-container .table {
+  --bs-table-hover-color: #aaa8a1;
+}
+
+.app-background-white .stats-table-container tbody td a:hover {
+  color: #c9c7c0;
+}
+
+.app-background-lightgray .stats-table-container tbody td a:hover {
+  opacity: 0.6;
+}

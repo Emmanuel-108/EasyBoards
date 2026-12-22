@@ -1,0 +1,56 @@
+.archive-stats-buttons {
+  text-align: right;
+}
+
+.btn-bd-primary {
+  --bs-btn-color: var(--btn-primary-text, #212529);
+  --bs-btn-bg: var(--btn-primary-bg, #fff);
+  --bs-btn-border-color: var(--btn-primary-border, rgba(0, 0, 0, 0.15));
+  --bs-btn-hover-color: var(--btn-primary-text, #212529);
+  --bs-btn-hover-bg: var(--btn-primary-hover-bg, #f1ede5);
+  --bs-btn-hover-border-color: var(--btn-primary-border, rgba(0, 0, 0, 0.15));
+  --bs-btn-active-color: var(--btn-primary-text, #212529);
+  --bs-btn-active-bg: var(--btn-primary-hover-bg, #f1ede5);
+  --bs-btn-active-border-color: var(--btn-primary-border, rgba(0, 0, 0, 0.15));
+  --bs-btn-disabled-color: var(--btn-primary-text, #212529);
+  --bs-btn-disabled-bg: var(--btn-primary-bg, #fff);
+  --bs-btn-disabled-border-color: var(--btn-primary-border, rgba(0, 0, 0, 0.15));
+}
+
+.btn-bd-secondary {
+  --bs-btn-color: var(--btn-secondary-text, #212529);
+  --bs-btn-bg: var(--btn-secondary-bg, #efece4);
+  --bs-btn-border-color: var(--btn-secondary-border, rgba(0, 0, 0, 0.15));
+  --bs-btn-hover-color: var(--btn-secondary-text, #212529);
+  --bs-btn-hover-bg: var(--btn-secondary-hover-bg, #e8e3d8);
+  --bs-btn-hover-border-color: var(--btn-secondary-border, rgba(0, 0, 0, 0.15));
+  --bs-btn-active-color: var(--btn-secondary-text, #212529);
+  --bs-btn-active-bg: var(--btn-secondary-hover-bg, #e8e3d8);
+  --bs-btn-active-border-color: var(--btn-secondary-border, rgba(0, 0, 0, 0.15));
+  --bs-btn-disabled-color: var(--btn-secondary-text, #212529);
+  --bs-btn-disabled-bg: var(--btn-secondary-bg, #efece4);
+  --bs-btn-disabled-border-color: var(--btn-secondary-border, rgba(0, 0, 0, 0.15));
+}
+
+%badge-bd {
+  border: 1px solid;
+  border-radius: 0.375rem;
+  box-shadow:
+    0 0 5px var(--surface-shadow, rgba(0, 0, 0, 0.2)),
+    0 0 1px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.badge-bd-primary {
+  @extend %badge-bd;
+  color: var(--btn-primary-text, #212529);
+  background-color: var(--btn-primary-bg, #fff);
+  border-color: var(--btn-primary-border, rgba(0, 0, 0, 0.15));
+}
+
+.badge-bd-secondary {
+  @extend %badge-bd;
+  color: var(--btn-secondary-text, #212529);
+  background-color: var(--btn-secondary-bg, #efece4);
+  border-color: var(--btn-secondary-border, rgba(0, 0, 0, 0.15));
+}

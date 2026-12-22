@@ -2,7 +2,7 @@ import { Application } from "@hotwired/stimulus"
 
 const application = Application.start()
 
-// Configure Stimulus development experience
+// Stimulus development
 application.debug = false
 window.Stimulus   = application
 

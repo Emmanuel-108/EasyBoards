@@ -1,0 +1,144 @@
+$dot-grid-size: 22px;
+
+.app-background-white {
+  --surface: #fffdf9;
+  --surface-text: #1a1a1a;
+  --surface-shadow: rgba(0, 0, 0, 0.12);
+  --chrome-bg: rgba(255, 255, 255, 0.5);
+  --chrome-border: rgba(0, 0, 0, 0.06);
+  --chrome-shadow: rgba(0, 0, 0, 0.08);
+  --avatar-shadow: rgba(0, 0, 0, 0.5);
+  --dropdown-shadow: rgba(0, 0, 0, 0.20);
+  --dropdown-bg: rgba(255, 253, 249, 0.92);
+  --btn-primary-bg: var(--surface, #fffdf9);
+  --btn-primary-text: var(--surface-text, #212529);
+  --btn-primary-border: rgba(0, 0, 0, 0.15);
+  --btn-primary-hover-bg: #f1ede5;
+  --btn-secondary-bg: #{darken(#f5f3ee, 3%)};
+  --btn-secondary-text: var(--surface-text, #212529);
+  --btn-secondary-border: rgba(0, 0, 0, 0.15);
+  --btn-secondary-hover-bg: #{darken(#f5f3ee, 7%)};
+  --logo-badge: #{$accent};
+  --logo-tile: #f5f3ee;
+  --logo-accent: #{$yellow};
+
+  color: var(--surface-text);
+  background-color: #f5f3ee;
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba($accent, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 110% 0%, rgba($yellow, 0.14), transparent 60%),
+    radial-gradient(circle, rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+  background-size: auto, auto, $dot-grid-size $dot-grid-size;
+  background-attachment: fixed;
+}
+
+.app-background-lightgray {
+  --surface: #262a33;
+  --surface-text: #e8e8ea;
+  --surface-shadow: rgba(0, 0, 0, 0.45);
+  --chrome-bg: rgba(255, 255, 255, 0.04);
+  --chrome-border: rgba(255, 255, 255, 0.07);
+  --chrome-shadow: rgba(255, 255, 255, 0.14);
+  --avatar-shadow: rgba(255, 255, 255, 0.45);
+  --dropdown-shadow: rgba(255, 255, 255, 0.18);
+  --dropdown-bg: rgba(38, 42, 51, 0.92);
+  --btn-primary-bg: #363b47;
+  --btn-primary-text: var(--surface-text);
+  --btn-primary-border: #363b47;
+  --btn-primary-hover-bg: #3f4553;
+  --btn-secondary-bg: var(--surface);
+  --btn-secondary-text: var(--surface-text);
+  --btn-secondary-border: var(--chrome-border);
+  --btn-secondary-hover-bg: #2e323d;
+  --logo-badge: #f5f3ee;
+  --logo-tile: #{$accent};
+  --logo-accent: #{$yellow};
+
+  color: var(--surface-text);
+  background-color: #121317;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, #23262e 0%, #121317 70%);
+  background-size: $dot-grid-size $dot-grid-size, auto;
+  background-attachment: fixed;
+
+  .btn-link.text-dark { color: var(--surface-text) !important; }
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.settings-name {
+  font-weight: 600;
+}
+
+.settings-options {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.settings-toggle-option input,
+.settings-square input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.settings-toggle {
+  border: 1px solid var(--btn-secondary-border, rgba(0, 0, 0, 0.15));
+  border-radius: 0.375rem;
+  overflow: hidden;
+
+  .settings-toggle-option {
+    margin: 0;
+    cursor: pointer;
+
+    span {
+      display: block;
+      padding: 0.4rem 0.9rem;
+      color: var(--btn-secondary-text, #212529);
+      background: var(--btn-secondary-bg, #efece4);
+    }
+
+    input:checked + span {
+      color: var(--btn-primary-text, #212529);
+      background: var(--btn-primary-bg, #fff);
+    }
+  }
+}
+
+.settings-square {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--btn-secondary-border, rgba(0, 0, 0, 0.15));
+    border-radius: 0;
+    color: var(--btn-secondary-text, #212529);
+    background: var(--btn-secondary-bg, #efece4);
+    font-weight: 600;
+  }
+
+  input:checked + span {
+    color: var(--btn-primary-text, #212529);
+    background: var(--btn-primary-bg, #fff);
+    border-color: var(--btn-primary-border, rgba(0, 0, 0, 0.15));
+  }
+}

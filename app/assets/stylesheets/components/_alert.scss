@@ -3,4 +3,13 @@
   bottom: 16px;
   right: 16px;
   z-index: 1000;
+  color: var(--surface-text, #212529);
+  background: var(--chrome-bg, white);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px var(--dropdown-shadow, rgba(0, 0, 0, 0.3));
+  border-color: var(--chrome-border, transparent);
+}
+
+.app-background-lightgray .alert .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
 }

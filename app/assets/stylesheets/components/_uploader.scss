@@ -1,0 +1,15 @@
+.image-uploader {
+  background-color: none;
+  padding: 25px;
+  max-height: 632px;
+  overflow-y: auto;
+}
+
+.draggable-image {
+  cursor: grab;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}

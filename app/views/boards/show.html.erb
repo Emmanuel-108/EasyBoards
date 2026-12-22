@@ -1,0 +1,145 @@
+<div class="container"
+     data-controller="board-show"
+     data-board-show-board-id-value="<%= @board.id %>"
+     data-board-show-reorder-url-value="<%= reorder_board_images_path(@board) %>">
+
+  <div data-board-show-target="content">
+    <div class="board-header d-flex flex-wrap gap-2 justify-content-between align-items-center my-4">
+      <h2><%= @board.name %> Board</h2>
+      <div>
+        <%= link_to "Back to Boards", boards_path, class: "btn btn-bd-secondary" %>
+        <%= link_to "Edit Board", edit_board_path(@board), class: "btn btn-bd-primary" %>
+      </div>
+    </div>
+
+    <% if @board.images.any? %>
+      <div class="board-images-grid"
+           data-board-show-target="grid"
+           data-controller="image-reorder"
+           data-image-reorder-url-value="<%= reorder_board_images_path(@board) %>">
+        <% @board.images.each_with_index do |image, index| %>
+          <div class="reorder-item"
+               draggable="true"
+               data-image-id="<%= image.id %>"
+               data-image-reorder-target="item"
+               data-action="dragstart->image-reorder#dragStart
+                            dragover->image-reorder#dragOver
+                            dragleave->image-reorder#dragLeave
+                            drop->image-reorder#drop
+                            dragend->image-reorder#dragEnd">
+            <img src="<%= image.url %>"
+                 alt="<%= image.name %>"
+                 class="board-image-trigger"
+                 draggable="false"
+                 data-slide-index="<%= index %>"
+                 data-bs-toggle="modal"
+                 data-bs-target="#carouselModal"
+                 data-action="click->board-show#openAt">
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div data-board-show-target="empty" <%= "hidden" if @board.images.any? %>>
+      <p class="board-description"><%= @board.description %></p>
+      <p class="board-empty-message">No images added to this board yet.</p>
+    </div>
+  </div>
+
+  <% if @board.images.any? %>
+    <div class="modal fade" id="carouselModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content bg-dark border-0">
+          <div class="modal-body p-0 position-relative">
+
+            <%# ── Fullscreen (top-left) ── %>
+            <div class="carousel-fullscreen-bar">
+              <button class="fullscreen-btn"
+                      data-board-show-target="fullscreenBtn"
+                      data-action="click->board-show#toggleFullscreen"
+                      title="Full screen (E)">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+            </div>
+
+            <%# ── Floating controls (top of image) ── %>
+            <div class="carousel-autoplay-bar">
+              <button class="autoplay-btn"
+                      data-board-show-target="autoplayBtn"
+                      data-action="click->board-show#toggleAutoplay"
+                      title="Auto-play every 3 s (Space)">
+                <i class="fa-solid fa-play"></i>
+              </button>
+            </div>
+
+            <div class="carousel-side-panel">
+              <button type="button"
+                      class="btn-close btn-close-white"
+                      data-bs-dismiss="modal"
+                      aria-label="Close">
+              </button>
+              <button class="carousel-side-btn"
+                      title="Move to next position"
+                      data-action="click->board-show#moveForward">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <button class="carousel-side-btn"
+                      title="Move to previous position"
+                      data-action="click->board-show#moveBack">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button class="carousel-side-btn carousel-side-btn--danger"
+                      title="Remove from board"
+                      data-action="click->board-show#removeFromBoard">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+
+              <div id="carouselModalInner"
+                   class="carousel slide carousel-fade"
+                   data-bs-ride="false"
+                   data-bs-interval="<%= current_user.slide_interval * 1000 %>"
+                   data-board-show-target="carousel"
+                   tabindex="-1">
+
+                <div class="carousel-indicators">
+                  <% @board.images.each_with_index do |image, index| %>
+                    <button type="button"
+                            data-bs-target="#carouselModalInner"
+                            data-bs-slide-to="<%= index %>"
+                            class="<%= 'active' if index.zero? %>"
+                            <%= 'aria-current="true"' if index.zero? %>
+                            aria-label="<%= image.name %>">
+                    </button>
+                  <% end %>
+                </div>
+
+                <div class="carousel-inner">
+                  <% @board.images.each_with_index do |image, index| %>
+                    <div class="carousel-item <%= 'active' if index.zero? %>"
+                         data-image-id="<%= image.id %>">
+                      <img src="<%= image.url %>" class="carousel-img" alt="<%= image.name %>">
+                    </div>
+                  <% end %>
+                </div>
+
+                <% if @board.images.count > 1 %>
+                  <button class="carousel-control-prev" type="button"
+                          data-bs-target="#carouselModalInner" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                  </button>
+                  <button class="carousel-control-next" type="button"
+                          data-bs-target="#carouselModalInner" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                  </button>
+                <% end %>
+
+              </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+</div>

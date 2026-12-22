@@ -1,0 +1,26 @@
+<div class="error-card" role="alert">
+  <div class="error-brand">
+    <%= link_to (signed_in? ? "/boards" : "/") do %>
+      <%= render "shared/logo" %>
+    <% end %>
+  </div>
+
+  <p class="error-status"><%= @status %></p>
+  <h1 class="error-title"><%= @title %></h1>
+  <p class="error-message"><%= @message %></p>
+
+  <div class="error-actions">
+    <% if @status == 401 || (@status == 403 && !signed_in?) %>
+      <%= link_to "Log in", "/users/sign_in", class: "btn btn-bd-primary" %>
+    <% elsif signed_in? %>
+      <%= link_to "Back to my boards", "/boards", class: "btn btn-bd-primary" %>
+    <% else %>
+      <%= link_to "Go to the home page", "/", class: "btn btn-bd-primary" %>
+    <% end %>
+    <% if @status >= 500 %>
+      <%= link_to "Try again", "javascript:location.reload()", class: "btn btn-bd-secondary" %>
+    <% else %>
+      <%= link_to "Go back", "javascript:history.back()", class: "btn btn-bd-secondary" %>
+    <% end %>
+  </div>
+</div>

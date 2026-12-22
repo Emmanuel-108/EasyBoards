@@ -1,0 +1,184 @@
+html {
+  font-size: clamp(0.875rem, calc(0.75rem + 0.5vw), 1rem);
+}
+
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea,
+  .form-control,
+  .form-select {
+    font-size: 16px;
+  }
+}
+
+.footer-copyright {
+  white-space: nowrap;
+}
+
+@media (max-width: 1199.98px) {
+  .footer-boards {
+    padding-left: clamp(1rem, 8vw, 6rem);
+    padding-right: clamp(1rem, 8vw, 6rem);
+    height: auto;
+    min-height: 50px;
+  }
+
+  .footer-copyright {
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    padding: 0.4rem 0;
+  }
+
+  .footer-links a,
+  .footer-anchor a {
+    font-size: 20px;
+  }
+
+  .footer-links a {
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .footer-copyright {
+    font-size: 0.8rem;
+  }
+
+  .image-uploader {
+    max-height: 240px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .boards-cards {
+    grid-template-columns: 1fr 1fr;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .archive-stats-buttons {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .stats-table-container {
+    max-height: none;
+  }
+
+  .tutorial-carousel {
+    container-type: inline-size;
+
+    .tutorial-slide-img {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 3354 / 1854;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      height: 55.28cqw;
+      min-height: 0;
+      width: 10%;
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .navbar-lewagon a.avatar {
+    margin: 0.5rem 0;
+  }
+
+  .navbar-lewagon .navbar-brand {
+    margin-left: 0.25rem;
+  }
+
+  .navbar-lewagon .nav-link {
+    padding: 0.6rem 0.25rem;
+  }
+
+  .footer-boards {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .footer-copyright {
+    font-size: 0.75rem;
+  }
+
+  .footer-links a {
+    padding: 0 6px;
+  }
+
+  .settings-row {
+    flex-wrap: wrap;
+  }
+
+  .settings-options {
+    flex-wrap: wrap;
+  }
+
+  .agreements-box {
+    padding: 1rem;
+  }
+
+  .tutorial-carousel .tutorial-slide-caption {
+    padding: 0.75rem 1rem 2.5rem;
+
+    h3 { font-size: 1.15rem; }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .boards-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card-board {
+    height: 160px;
+  }
+
+  .board-images-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  .board-image-trigger {
+    height: 140px;
+  }
+
+  .boards-title-bar h2,
+  .board-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .settings-square span {
+    width: 48px;
+    height: 48px;
+  }
+
+  .modal-xl {
+    max-width: 100vw;
+    margin: 0;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .footer-boards {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .footer-copyright {
+    font-size: 0.65rem;
+  }
+
+  .footer-links a,
+  .footer-anchor a {
+    font-size: 18px;
+  }
+
+  .footer-links a {
+    padding: 0 4px;
+  }
+}

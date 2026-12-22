@@ -1,0 +1,72 @@
+<div class="container">
+  <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center my-4">
+    <h2><%= current_user.first_name %>'s Statistics</h2>
+    <%= link_to "Back to Boards", boards_path, class: "btn btn-bd-secondary" %>
+  </div>
+
+  <% if @boards.any? %>
+    <div class="stats-table-container">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">
+            <%= link_to statistics_path(sort: "created_at", direction: next_direction("created_at", @sort, @direction)),
+                class: "text-white text-decoration-none" do %>
+              No. <%= sort_icon("created_at", @sort, @direction) %>
+            <% end %>
+          </th>
+          <th scope="col">
+            <%= link_to statistics_path(sort: "name", direction: next_direction("name", @sort, @direction)),
+                class: "text-white text-decoration-none" do %>
+              Name <%= sort_icon("name", @sort, @direction) %>
+            <% end %>
+          </th>
+          <th scope="col">
+            <%= link_to statistics_path(sort: "images_count", direction: next_direction("images_count", @sort, @direction)),
+                class: "text-white text-decoration-none" do %>
+              # Images <%= sort_icon("images_count", @sort, @direction) %>
+            <% end %>
+          </th>
+          <th scope="col">
+            <%= link_to statistics_path(sort: "created_at", direction: next_direction("created_at", @sort, @direction)),
+                class: "text-white text-decoration-none" do %>
+              Creation Date <%= sort_icon("created_at", @sort, @direction) %>
+            <% end %>
+          </th>
+          <th scope="col">
+            <%= link_to statistics_path(sort: "archived", direction: next_direction("archived", @sort, @direction)),
+                class: "text-white text-decoration-none" do %>
+              Status <%= sort_icon("archived", @sort, @direction) %>
+            <% end %>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @boards.each do |board| %>
+          <tr class="<%= 'table-secondary text-muted' if board.archived? %>">
+            <td><%= @creation_rank[board.id] %></td>
+            <td>
+              <% if board.archived? %>
+                <%= board.name %>
+              <% else %>
+                <%= link_to board.name, board_path(board) %>
+              <% end %>
+            </td>
+            <td><%= board.images.size %></td>
+            <td><%= board.created_at.strftime("%b %d, %Y") %></td>
+            <td>
+              <% if board.archived? %>
+                <span class="badge badge-bd-primary">Archived</span>
+              <% else %>
+                <span class="badge badge-bd-secondary">Active</span>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    </div>
+  <% else %>
+    <p class="text-muted mt-3">No boards yet.</p>
+  <% end %>
+</div>

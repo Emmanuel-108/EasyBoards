@@ -1,16 +1,5 @@
 # frozen_string_literal: true
 
-# These defaults are defined and maintained by the community at
-# https://github.com/heartcombo/simple_form-bootstrap
-# Please submit feedback, changes and tests only there.
-
-# Uncomment this and change the path if necessary to include your own
-# components.
-# See https://github.com/heartcombo/simple_form#custom-components
-# to know more about custom components.
-# Dir[Rails.root.join('lib/components/**/*.rb')].each { |f| require f }
-
-# Use this setup block to configure all options available in SimpleForm.
 SimpleForm.setup do |config|
   # Default class for buttons
   config.button_class = 'btn'
@@ -42,7 +31,6 @@ SimpleForm.setup do |config|
   # add validation classes to `input_field`
   config.input_field_error_class = 'is-invalid'
   config.input_field_valid_class = 'is-valid'
-
 
   # vertical forms
   #
@@ -143,7 +131,6 @@ SimpleForm.setup do |config|
     b.use :full_error, wrap_with: { class: 'invalid-feedback' }
     b.use :hint, wrap_with: { class: 'form-text' }
   end
-
 
   # horizontal forms
   #
@@ -257,7 +244,6 @@ SimpleForm.setup do |config|
     end
   end
 
-
   # inline forms
   #
   # inline default_wrapper
@@ -303,9 +289,7 @@ SimpleForm.setup do |config|
     end
   end
 
-
   # Input Group - custom component
-  # see example app and config at https://github.com/heartcombo/simple_form-bootstrap
   config.wrappers :input_group, class: 'mb-3' do |b|
     b.use :html5
     b.use :placeholder
@@ -323,7 +307,6 @@ SimpleForm.setup do |config|
     end
     b.use :hint, wrap_with: { class: 'form-text' }
   end
-
 
   # Floating Labels form
   #
@@ -351,7 +334,6 @@ SimpleForm.setup do |config|
     b.use :full_error, wrap_with: { class: 'invalid-feedback' }
     b.use :hint, wrap_with: { class: 'form-text' }
   end
-
 
   # The default wrapper to be used by the FormBuilder.
   config.default_wrapper = :vertical_form

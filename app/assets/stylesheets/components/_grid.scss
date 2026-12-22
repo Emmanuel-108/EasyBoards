@@ -1,0 +1,106 @@
+.boards-visuals {
+  background-color: none;
+  // max-height: 1000px;
+}
+
+.boards-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 15px;
+  max-height: 632px;
+  overflow-y: auto;
+}
+
+.card-board {
+  overflow: hidden;
+  background: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+
+  display: flex;
+  align-items: top;
+  justify-content: space-between;
+
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.25) 35%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .stretched-link::after {
+    right: 12%;
+  }
+}
+
+.card-board h3 a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  padding-left: 10px;
+}
+
+.board-remove {
+  position: absolute;
+  top: 4%;
+  right: 4%;
+  z-index: 2;
+
+  &:hover { text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
+}
+
+.board-archive {
+  position: absolute;
+  top: 19%;
+  right: 5.2%;
+  z-index: 2;
+  text-decoration: none;
+
+  &:hover { text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
+}
+
+.card-board--archived {
+  filter: grayscale(60%) brightness(0.8);
+  cursor: default;
+
+  h3 { color: #ccc; }
+}
+
+.board-unarchive {
+  position: absolute;
+  top: 4%;
+  right: 6%;
+  z-index: 2;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.1rem;
+
+  &:hover { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
+}
+
+.card-board.drag-over {
+  outline: 3px dashed #0d6efd;
+  outline-offset: -4px;
+  opacity: 0.75;
+}
+
+.card-board > img {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 8%;
+  // padding: 10px;
+}

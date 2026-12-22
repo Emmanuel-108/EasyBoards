@@ -1,0 +1,17 @@
+<footer data-controller="footer">
+  <div class="footer-boards">
+    <div class="footer-links">
+      <a href="https://github.com/Emmanuel-108" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/emanuel-f" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://emanuelf-portafolio.netlify.app" target="_blank"><i class="fas fa-briefcase"></i></a>
+    </div>
+    <div class="footer-copyright">
+      Copyright © Emanuel Flores, <span id="year" data-footer-target="year"></span>.<br>All rights reserved.
+    </div>
+    <div class="footer-anchor">
+      <%= link_to (user_signed_in? ? boards_path : root_path), class: "footer-brand" do %>
+        <%= render "shared/logo_icon" %>
+      <% end %>
+    </div>
+  </div>
+</footer>

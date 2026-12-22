@@ -1,0 +1,88 @@
+<div class="container">
+  <div class="boards-title-bar d-flex flex-wrap gap-2 justify-content-between align-items-center my-4">
+    <h2><%= current_user.first_name %>'s Boards</h2>
+    <%= link_to "New Board", new_board_path, class:"btn btn-bd-primary" %>
+  </div>
+  <div class="boards-container row" data-controller="drag-drop">
+    <div class="image-uploader col-12 col-lg-2" data-controller="image-uploader">
+      <%= form_with url: images_path, scope: :image do |f| %>
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <button class="btn btn-sm btn-bd-primary"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#add-image-form"
+                  aria-expanded="false"
+                  aria-controls="add-image-form">
+            Add Image
+          </button>
+          <%= f.submit "+", class: "btn btn-sm btn-bd-secondary d-none", data: { "image-uploader-target": "submitBtn" } %>
+        </div>
+        <div class="collapse mb-3" id="add-image-form" data-image-uploader-target="collapse">
+          <div class="mb-2">
+            <%= f.url_field :url, class: "form-control form-control-sm", placeholder: "Image URL", required: true %>
+          </div>
+          <div class="mb-2">
+            <%= f.text_field :name, class: "form-control form-control-sm", placeholder: "Image name", required: true %>
+          </div>
+        </div>
+      <% end %>
+      <% @images.each do |image| %>
+        <div class="draggable-image"
+             draggable="true"
+             data-image-id="<%= image.id %>"
+             data-action="dragstart->drag-drop#dragStart">
+          <div class="d-flex justify-content-between align-items-center">
+            <span role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#image-preview-<%= image.id %>"
+                  aria-expanded="false"
+                  style="cursor:pointer;">
+              <%= image.name %>
+            </span>
+            <%= link_to image_path(image),
+                  data: { turbo_method: :delete, turbo_confirm: "Delete \"#{image.name}\"? It will also be removed from every board that contains this image." },
+                  class: "btn btn-link p-0 text-dark" do %>
+              <i class="fa-solid fa-xmark"></i>
+            <% end %>
+          </div>
+          <div class="collapse" id="image-preview-<%= image.id %>">
+            <img src="<%= image.url %>"
+                 alt="<%= image.name %>"
+                 class="img-fluid rounded mt-1"
+                 style="width:100%;height:80px;object-fit:cover;">
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <div class="boards-visuals col-12 col-lg">
+      <div data-drag-drop-target="alertContainer"></div>
+      <div class="boards-cards">
+        <% @boards.each do |board| %>
+          <div class="card-board"
+            role="img"
+            aria-label="This is the <%= board.name %> list image."
+            style="background-image: url('<%= board.cover_image&.url %>')"
+            data-board-id="<%= board.id %>"
+            data-action="dragover->drag-drop#dragOver dragenter->drag-drop#dragEnter dragleave->drag-drop#dragLeave drop->drag-drop#drop">
+            <%#= image_tag "#{board.image_url}", alt: "This is the #{board.name} board image." %>
+            <h3><%= link_to board.name, board_path(board), class: "stretched-link" %></h3>
+            <%= link_to "<i class='fa-regular fa-circle-xmark fa-xl' style='color: #ffffff;'></i>".html_safe,
+            board_path(board),
+            data: {turbo_method: :delete, turbo_confirm: "Are you sure you want to delete this Board?"},
+            class:"board-remove" %>
+            <%= link_to archive_board_path(board),
+            data: { turbo_method: :patch, turbo_confirm: "Archive \"#{board.name}\"?" },
+            class: "board-archive",
+            title: "Archive" do %>
+              <i class="fa-solid fa-box-archive" style="color: #ffffff;"></i>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+      <div class="archive-stats-buttons">
+        <%= link_to "Archive", archived_boards_path, class:"btn btn-bd-primary mx-2" %>
+        <%= link_to "Stats", statistics_path, class:"btn btn-bd-primary"%>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="container my-4">
+  <h1 class="text-center">Privacy &amp; Agreements</h1>
+
+  <div class="agreements-box">
+    <%= render "agreements/terms" %>
+  </div>
+
+  <%= form_with model: @agreement, url: agreements_path, method: :patch, data: { controller: "agreements" } do |f| %>
+    <div class="agreements-actions">
+      <%= f.hidden_field :terms_conditions %>
+      <%= f.hidden_field :privacy %>
+
+      <button type="button"
+              class="agreement-toggle <%= 'agreed' if @agreement.terms_conditions %>"
+              aria-pressed="<%= @agreement.terms_conditions %>"
+              data-field="terms_conditions"
+              data-action="agreements#toggle"
+              <%= 'disabled' if @agreement.terms_conditions %>>
+        <i class="<%= @agreement.terms_conditions ? 'fa-solid fa-square-check' : 'fa-regular fa-square' %>"></i>
+        <span>I Agree with Terms and Conditions of Use</span>
+      </button>
+
+      <button type="button"
+              class="agreement-toggle <%= 'agreed' if @agreement.privacy %>"
+              aria-pressed="<%= @agreement.privacy %>"
+              data-field="privacy"
+              data-action="agreements#toggle"
+              <%= 'disabled' if @agreement.privacy %>>
+        <i class="<%= @agreement.privacy ? 'fa-solid fa-square-check' : 'fa-regular fa-square' %>"></i>
+        <span>I have read the Privacy Statement</span>
+      </button>
+
+      <div class="agreements-buttons">
+        <%= f.submit(@agreement.complete? ? "Saved Selections" : "Save Selections",
+              class: "btn #{@agreement.complete? ? '' : 'btn-danger'}",
+              disabled: @agreement.complete?) %>
+        <%= link_to "Go Back to My Boards", boards_path, class: "btn btn-bd-primary" %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,12 +1,36 @@
 Rails.application.routes.draw do
   devise_for :users
-  root to: "pages#home"
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  root to: "pages#tutorial"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  get 'tutorial', to: "pages#tutorial"
+
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  resources :boards do
+    collection do
+      get :archived
+    end
+    member do
+      patch :archive
+      patch :unarchive
+    end
+    resources :images, only: [:create, :destroy], controller: "board_images" do
+      collection do
+        patch :reorder
+      end
+    end
+  end
+
+  resources :statistics, only: [:index]
+  resources :images, only: [:create, :destroy]
+
+  resources :profiles, only: [:edit, :update]
+  resources :contacts, only: [:new, :create]
+  resource :settings, only: [:show, :update]
+  resource :agreements, only: [:show, :update]
+
+  # Rendered by config.exceptions_app (see application.rb); also reachable
+  # directly, which is handy for previewing the pages.
+  match "/:code", to: "errors#show", via: :all,
+        constraints: { code: /400|401|403|404|405|406|409|410|422|429|500|502|503/ }
 end
