@@ -1,51 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { member } = require("../support/users");
 const { openSession } = require("../support/login");
-
-let counter = 0;
-
-function unique(label) {
-  counter += 1;
-  return `${label} ${Date.now()}-${counter}-${Math.floor(Math.random() * 1e6)}`;
-}
-
-async function createImage(page, baseURL, label = "Db image") {
-  const name = unique(label);
-  const response = await page.request.post("/images", {
-    form: { "image[url]": `${baseURL}/${encodeURIComponent(name.replace(/\s/g, "-"))}.png`, "image[name]": name },
-    maxRedirects: 0,
-  });
-  expect(response.status()).toBe(302);
-  await page.goto("/boards");
-  const id = await page.locator(".draggable-image", { hasText: name }).getAttribute("data-image-id");
-  return { id: Number(id), name };
-}
-
-async function createBoard(page, cover, { name = unique("Db board"), description = "Created for a database scenario" } = {}) {
-  const response = await page.request.post("/boards", {
-    form: { "board[name]": name, "board[description]": description, cover_image_id: String(cover.id) },
-    maxRedirects: 0,
-  });
-  expect(response.status()).toBe(302);
-  await page.goto("/boards");
-  const href = await page.getByRole("link", { name, exact: true }).first().getAttribute("href");
-  return { id: Number(href.split("/").pop()), name, description };
-}
-
-async function addImage(page, board, image) {
-  const response = await page.request.post(`/boards/${board.id}/images`, { data: { image_id: image.id } });
-  expect(response.ok()).toBe(true);
-}
-
-async function boardImageIds(page, board) {
-  await page.goto(`/boards/${board.id}`);
-  return page.locator(".board-image-trigger").evaluateAll((nodes) => nodes.map((n) => n.closest("[data-image-id]")?.dataset.imageId).filter(Boolean).map(Number));
-}
-
-async function boardImageNames(page, board) {
-  await page.goto(`/boards/${board.id}`);
-  return page.locator(".board-image-trigger").evaluateAll((nodes) => nodes.map((n) => n.getAttribute("alt")));
-}
+const { unique, createImage, createBoard, addImage, boardImageIds, boardImageNames } = require("../support/data");
 
 test.describe("database scenarios", () => {
   test("a board and its images are still there for a brand new session", async ({ page, browser }, testInfo) => {

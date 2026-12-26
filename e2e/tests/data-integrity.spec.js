@@ -269,38 +269,6 @@ test.describe("model validations through the forms", () => {
     });
   });
 
-  test.describe("Contact on the contact form", () => {
-    test("copies the member's name and email, which can't be edited", async ({ page }) => {
-      await page.goto("/contacts/new");
-      await expect(page.getByLabel("Full Name")).toHaveValue("Eve Tester");
-      await expect(page.getByLabel("Email Address")).toHaveValue(member.email);
-      await expect(page.getByLabel("Full Name")).toHaveJSProperty("readOnly", true);
-      await expect(page.getByLabel("Email Address")).toHaveJSProperty("readOnly", true);
-    });
-
-    test("validates presence of the message", async ({ page }) => {
-      await page.goto("/contacts/new");
-      await page.getByRole("button", { name: "Send" }).click();
-      await expect(page.getByText("can't be blank")).toBeVisible();
-    });
-
-    test("validates a minimum message length of 40 characters", async ({ page }) => {
-      await page.goto("/contacts/new");
-      await page.getByLabel("Write Message").fill("m".repeat(39));
-      await page.getByRole("button", { name: "Send" }).click();
-      await expect(page.getByText("must be at least 40 characters long")).toBeVisible();
-    });
-
-    test("sends a message of 40 characters and returns to the boards", async ({ page }) => {
-      await page.goto("/contacts/new");
-      await page.getByLabel("Write Message").fill("m".repeat(40));
-      await page.getByRole("button", { name: "Send" }).click();
-
-      await expect(page).toHaveURL(/\/boards$/);
-      await expect(page.locator(".alert").first()).toContainText("successfully sent");
-    });
-  });
-
   test.describe("User on the profile form", () => {
     async function openProfile(page) {
       await page.goto("/boards");

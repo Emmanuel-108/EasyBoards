@@ -5,9 +5,10 @@ export default class extends Controller {
   static values = { url: String }
 
   dragStart(event) {
-    this.draggedItem = event.currentTarget
+    const item = event.currentTarget
+    this.draggedItem = item
     event.dataTransfer.effectAllowed = "move"
-    setTimeout(() => event.currentTarget.classList.add("dragging"), 0)
+    setTimeout(() => item.classList.add("dragging"), 0)
   }
 
   dragOver(event) {
